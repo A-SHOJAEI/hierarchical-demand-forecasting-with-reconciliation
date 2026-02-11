@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hierarchical-demand-forecasting-with-reconciliation"
+version = "0.1.0"
+description = "Multi-level retail demand forecasting with hierarchical reconciliation"
+authors = [{name = "Alireza Shojaei"}]
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.3.0",
+    "pytorch-forecasting>=1.0.0",
+    "pytorch-lightning>=2.0.0",
+    "darts>=0.27.0",
+    "statsmodels>=0.14.0",
+    "sktime>=0.24.0",
+    "scipy>=1.11.0",
+    "cvxpy>=1.4.0",
+    "pyarrow>=12.0.0",
+    "pyyaml>=6.0",
+    "mlflow>=2.8.0",
+    "tqdm>=4.65.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "mypy>=1.5.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=src --cov-report=term-missing"
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
