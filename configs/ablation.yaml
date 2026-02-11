@@ -1,0 +1,89 @@
+# Ablation Study Configuration - Testing without reconciliation
+
+# Data configuration (same as default)
+data:
+  dataset_name: "m5"
+  num_stores: 3
+  num_products_per_store: 10
+  hierarchy_levels: ["total", "store", "product"]
+  train_days: 1000
+  val_days: 150
+  test_days: 28
+  prediction_horizon: 28
+  history_length: 90
+  download_path: "data/raw"
+  processed_path: "data/processed"
+
+# Model configuration - using bottom_up only (no reconciliation)
+model:
+  type: "bottom_up"  # ABLATION: no reconciliation vs default "hybrid"
+
+  # Base forecaster configuration
+  base_forecaster:
+    type: "temporal_fusion_transformer"
+    hidden_size: 64
+    lstm_layers: 2
+    attention_heads: 4
+    dropout: 0.1
+    hidden_continuous_size: 32
+
+  # Statistical model configuration
+  statistical_model:
+    type: "arima"
+    order: [2, 1, 2]
+    seasonal_order: [1, 1, 1, 7]
+
+  # Reconciliation configuration - DISABLED for ablation
+  reconciliation:
+    method: "none"  # ABLATION: disable reconciliation
+    covariance_type: "identity"
+    lambda_reg: 0.0
+
+# Training configuration (same as default)
+training:
+  num_epochs: 50
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  gradient_clip_val: 1.0
+  patience: 10
+  min_delta: 0.0001
+
+  # Optimizer
+  optimizer: "adam"
+  scheduler: "reduce_on_plateau"
+  scheduler_patience: 5
+  scheduler_factor: 0.5
+
+  # Hardware
+  accelerator: "auto"
+  devices: 1
+
+  # Checkpointing
+  save_top_k: 3
+  checkpoint_dir: "checkpoints"
+  monitor: "val_loss"
+  mode: "min"
+
+# Evaluation configuration
+evaluation:
+  metrics:
+    - "rmsse"
+    - "wape"
+    - "mase"
+    - "coherence_violation"
+  confidence_level: 0.95
+  save_predictions: true
+  predictions_path: "results/predictions_ablation.csv"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  experiment_name: "hierarchical_forecasting_ablation"
+  mlflow_tracking_uri: "mlruns"
+  log_every_n_steps: 50
+
+# Reproducibility
+seed: 42
+deterministic: true
