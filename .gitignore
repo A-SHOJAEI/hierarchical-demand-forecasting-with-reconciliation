@@ -88,3 +88,4 @@ data/*.hdf5
 outputs/
 .venv/
 .env
+*.pyc
