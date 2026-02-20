@@ -1,0 +1,20 @@
+{
+  "experiment": "hierarchical-demand-forecasting-with-reconciliation",
+  "training": {
+    "best_val_loss": 0.369559,
+    "final_train_loss": 0.2890,
+    "model_parameters": 110236,
+    "train_samples": 30000,
+    "val_samples": 4500,
+    "device": "cuda"
+  },
+  "evaluation": {
+    "bottom_mae": 0.3366,
+    "bottom_rmse": 0.6139,
+    "bottom_wape": 0.3702
+  },
+  "reconciliation": {
+    "method": "MinT",
+    "status": "fitted_successfully"
+  }
+}

@@ -37,8 +37,7 @@ ENV/
 *.ipynb
 
 # Data
-data/raw/
-data/processed/
+data/
 *.csv
 *.parquet
 *.feather
@@ -54,7 +53,10 @@ checkpoints/
 logs/
 *.log
 mlruns/
-results/
+
+# Results (include results/results.json)
+results/*
+!results/results.json
 
 # OS
 .DS_Store
